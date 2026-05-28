@@ -1,0 +1,16 @@
+.venv/
+venv/
+.rag/
+vector_db/
+data/vectorstore/
+data/uploads/
+__pycache__/
+*.pyc
+.env
+.vscode/
+.DS_Store
+.ipynb_checkpoints/
+.pytest_cache/
+*.egg-info/
+dist/
+build/

@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: docintel-agent
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: docintel-agent
+  template:
+    metadata:
+      labels:
+        app: docintel-agent
+    spec:
+      containers:
+        - name: api
+          image: docintel-agent:latest
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - secretRef:
+                name: docintel-agent-secrets
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8000
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
+      volumes:
+        - name: data
+          emptyDir: {}
